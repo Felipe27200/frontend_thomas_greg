@@ -21,14 +21,12 @@ export class UserService {
 
   private localStorageService = inject(LocalStorageService);
   private errorHandler: ErrorHandlerService = inject(ErrorHandlerService);
+  private http: HttpClient = inject(HttpClient)
 
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
 
-  constructor(
-    private http: HttpClient,
-  ) { }
 
   login(formData: any) {
     let url = `${this.prefixLogin}/login`;
