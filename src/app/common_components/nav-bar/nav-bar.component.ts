@@ -39,53 +39,7 @@ export class NavBarComponent implements OnInit {
     const decoded = jwtDecode<CustomToken>(token);
 
     this.items = [
-      {
-          label: 'Account',
-          icon: 'pi pi-wallet',
-          command: () => {
-            this.router.navigate(["/accounts"]);
-          }
-      },
-      {
-          label: 'Category',
-          icon: 'pi pi-receipt',
-          items: [
-              {
-                  label: 'Create',
-                  icon: 'pi pi-plus-circle',
-                  command: () => {
-                    this.router.navigate(["/categories/create"]);
-                  }
-              },
-              {
-                  label: 'List',
-                  icon: 'pi pi-list',
-                  command: () => {
-                    this.router.navigate(["/categories"]);
-                  }
-              }
-          ]
-      },
-      {
-          label: 'Financial Statement',
-          icon: 'pi pi-calculator',
-          items: [
-              {
-                  label: 'Create',
-                  icon: 'pi pi-plus-circle',
-                  command: () => {
-                    this.router.navigate(["/financial-statement/create"]);
-                  }
-              },
-              {
-                  label: 'List',
-                  icon: 'pi pi-list',
-                  command: () => {
-                    this.router.navigate(["/financial-statement"]);
-                  }
-              }
-          ]
-      }
+      
     ];
 
     if (this.userService.isAdmin())

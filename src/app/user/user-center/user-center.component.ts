@@ -1,9 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from "../../../../node_modules/@angular/router/router_module.d-Bx9ArA6K";
+import { RouterOutlet } from '@angular/router';
+
+import { NavBarComponent } from 'app/common_components/nav-bar/nav-bar.component';
 
 @Component({
   selector: 'app-user-center',
-  imports: [RouterOutlet],
+  imports: [
+    RouterOutlet,
+    NavBarComponent,
+  ],
   templateUrl: './user-center.component.html',
   styleUrl: './user-center.component.css'
 })
