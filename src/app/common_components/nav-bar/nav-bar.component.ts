@@ -39,7 +39,19 @@ export class NavBarComponent implements OnInit {
     const decoded = jwtDecode<CustomToken>(token);
 
     this.items = [
-      
+      {
+          label: 'Product',
+          icon: 'pi pi-receipt',
+          items: [
+              {
+                  label: 'Create',
+                  icon: 'pi pi-plus-circle',
+                  command: () => {
+                    this.router.navigate(["/products/create"]);
+                  }
+              },
+          ]
+      },
     ];
 
     if (this.userService.isAdmin())

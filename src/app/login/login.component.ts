@@ -73,9 +73,7 @@ export class LoginComponent {
         next: (response) => {    
             this.localStorageService.setItem('Bearer-token', response.body);
 
-            console.log(response);
-
-            // this.router.navigate(['/accounts']);
+            this.router.navigate(['/products']);
         },
         error: (e) => {
           if (e.error.hasOwnProperty("errors"))
