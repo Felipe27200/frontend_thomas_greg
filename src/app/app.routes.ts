@@ -7,11 +7,15 @@ export const routes: Routes = [
   { path: 'signup', component: UserCreateComponent },
   { 
     path: 'products', 
-    loadChildren: () => import('./product/produt.routes').then(m => m.PRODUCT_ROUTES)
+    loadChildren: () => import('./routes/produt.routes').then(m => m.PRODUCT_ROUTES)
   },
   { 
     path: 'user-config', 
-    loadChildren: () => import('./user/user.routes').then(m => m.routes)
+    loadChildren: () => import('./routes/user.routes').then(m => m.USER_ROUTES)
+  },
+  {
+    path: 'admin',
+    loadChildren: () => import('./routes/admin.route').then(m => m.ADMIN_ROUTES)
   },
   { path: 'login', component: LoginComponent },
   { path: '', redirectTo: 'login', pathMatch: 'full' }

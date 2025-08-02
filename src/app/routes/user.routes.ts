@@ -2,12 +2,12 @@ import { Routes } from '@angular/router';
 
 import { authGuard } from 'app/guards/auth.guard';
 
-import { ChangePasswordComponent } from './change-password/change-password.component';
-import { UserCenterComponent } from './user-center/user-center.component';
-import { UserCreateComponent } from './user-create/user-create.component';
-import { UserUpdateComponent } from './user-update/user-update.component';
+import { ChangePasswordComponent } from '../user/change-password/change-password.component';
+import { UserCenterComponent } from '../user/user-center/user-center.component';
+import { UserCreateComponent } from '../user/user-create/user-create.component';
+import { UserUpdateComponent } from '../user/user-update/user-update.component';
 
-export const routes: Routes = [
+export const USER_ROUTES: Routes = [
   { 
     path: "",
     component: UserCenterComponent,
