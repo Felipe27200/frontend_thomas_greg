@@ -5,6 +5,7 @@ import { ProductCenterComponent } from './product-center/product-center.componen
 import { ProductCreateComponent } from './product-create/product-create.component';
 import { ProductListComponent } from './product-list/product-list.component';
 import { ProductUpdateComponent } from './product-update/product-update.component';
+import { adminRoleGuard } from 'app/guards/admin-role.guard';
 
 export const PRODUCT_ROUTES: Routes = [
   {
@@ -13,7 +14,7 @@ export const PRODUCT_ROUTES: Routes = [
     canActivate: [authGuard],
     children: [{
       path: '',
-      canActivateChild: [authGuard],
+      canActivateChild: [authGuard, adminRoleGuard],
       children: [
           { path: 'create', component: ProductCreateComponent },
           { path: ':id', component: ProductUpdateComponent },

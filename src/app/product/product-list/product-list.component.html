@@ -64,18 +64,19 @@
                     <td>{{ ((product.active) ? "Active" : "Inactive") }}</td>
                     <td class="text-center">
                       <p-button 
-                        icon="pi pi-file-edit" 
+                        icon="pi pi-file-edit"
+                        severity="info"
                         (onClick)="editProduct(product.id)"
                         styleClass="h-7 !w-9 !mr-1 !mb-1"
                         size="small"
                       />
-                      <!-- <p-button 
-                          severity="danger" 
+                      <p-button 
+                          [severity]="((product.active) ? 'success' : 'danger')" 
                           styleClass="h-7 !w-9 !mr-1 !mb-1"
-                          icon="pi pi-trash"
+                          icon="pi pi-sync"
                           size="small"
-                          (onClick)="dialogDeleteProduct(product.id, product.name, $event)" 
-                      /> -->
+                          (onClick)="dialogChangeState(product, $event)" 
+                      />
                     </td>
                 </tr>
             </ng-template>

@@ -55,6 +55,14 @@ export class ProductService {
       .pipe(catchError(this.errorHandler.handleError));
   }
 
+  changeState(product: any)
+  {
+    let url = this.prefixUrl;
+
+    return this.http.put<any>(`${url}/change-state/${product.id}`, product, this.httpOptions)
+      .pipe(catchError(this.errorHandler.handleError));
+  }
+
   updateProduct(product: any, id: number | string)
   {
     return this.http.put<any>(`${this.prefixUrl}/${+id}`, product, this.httpOptions)

@@ -52,7 +52,6 @@ export class ProductListComponent implements OnInit
       .subscribe({
         next: (response) => {
           this.products = response;
-          console.log(response);
         },
         error: (error) => {
           this.messageService.addAll(this.commonResponseService.setToastErrorMessage(error));
@@ -63,5 +62,40 @@ export class ProductListComponent implements OnInit
   editProduct(id: string | number)
   {
     this.router.navigate(['/products', +id!]);
+  }
+
+  dialogChangeState(product: any, event: Event)
+  {
+    this.confirmationService.confirm({
+      target: event.target as EventTarget,
+      message: `Do you want to ${(product.active ? "Inactive" : "Active")} the Product: 
+        <br><br><b>${product.name}</b>?`,
+      header: 'Change State',
+      icon: 'pi pi-info-circle',
+      acceptButtonStyleClass:"p-button-danger p-button-text",
+      rejectButtonStyleClass:"p-button-text p-button-text",
+      acceptIcon:"none",
+      rejectIcon:"none",
+
+      accept: () => {
+          this.changeState(product);
+      },
+      reject: () => { }
+    });
+  }
+
+  changeState(product: any)
+  {
+    this.productService.changeState(product)
+      .subscribe({
+        next: (response) => {
+          this.messageService.add({ severity: 'info', summary: 'Confirmed', detail: response.body });
+          this.ngOnInit();
+        },
+        error: (error) => {
+          if (error.hasOwnProperty("error") && error.error.hasOwnProperty("message"))
+            this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error.message });
+        }
+      });
   }
 }
