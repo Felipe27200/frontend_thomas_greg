@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import CreateProduct from 'app/interface/create-product';
 
@@ -17,6 +17,7 @@ import { CardModule } from 'primeng/card';
 })
 export class ProductFormComponent {
   @Input() title: string = '';
+  @Input() product: any;
 
   @Output() eventEmitter = new EventEmitter();
   errors: any[] = [];
@@ -54,6 +55,19 @@ export class ProductFormComponent {
     }
 
     this.eventEmitter.emit(product);
+  }
+
+    ngOnChanges(changes: SimpleChanges): void {
+    if (changes["product"] === null || changes["product"] === undefined 
+      || changes["product"].currentValue === null || changes["product"].currentValue === undefined)
+    {
+      return;
+    }
+
+    this.product = changes["product"].currentValue;
+
+    this.productForm.controls.name.setValue(this.product.name);
+    this.productForm.controls.price.setValue(this.product.price);
   }
 
   get name() { return this.productForm.get('name'); }

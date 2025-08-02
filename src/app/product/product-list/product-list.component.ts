@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute } from '@angular/router';
 
 import { Card } from 'primeng/card';
 import { Toast } from 'primeng/toast';
@@ -25,6 +26,7 @@ import { CommonResponseService } from '@services/common-response.service';
     TableModule,
     IconFieldModule,
     InputIconModule,
+    Toast,
   ],
   providers: [
     ConfirmationService,
@@ -39,6 +41,8 @@ export class ProductListComponent implements OnInit
   private messageService: MessageService = inject(MessageService);
   private confirmationService: ConfirmationService = inject(ConfirmationService)
   private commonResponseService: CommonResponseService = inject(CommonResponseService);
+  private router: Router = inject(Router)
+  private route: ActivatedRoute = inject(ActivatedRoute)
 
   products: any[] = [];
 
@@ -54,5 +58,10 @@ export class ProductListComponent implements OnInit
           this.messageService.addAll(this.commonResponseService.setToastErrorMessage(error));
         }
       });
+  }
+
+  editProduct(id: string | number)
+  {
+    this.router.navigate(['/products', +id!]);
   }
 }

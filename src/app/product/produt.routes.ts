@@ -4,6 +4,7 @@ import { authGuard } from 'app/guards/auth.guard';
 import { ProductCenterComponent } from './product-center/product-center.component';
 import { ProductCreateComponent } from './product-create/product-create.component';
 import { ProductListComponent } from './product-list/product-list.component';
+import { ProductUpdateComponent } from './product-update/product-update.component';
 
 export const PRODUCT_ROUTES: Routes = [
   {
@@ -15,6 +16,7 @@ export const PRODUCT_ROUTES: Routes = [
       canActivateChild: [authGuard],
       children: [
           { path: 'create', component: ProductCreateComponent },
+          { path: ':id', component: ProductUpdateComponent },
           { path: '', component: ProductListComponent },
       ]
     }]

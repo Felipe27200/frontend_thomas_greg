@@ -63,13 +63,13 @@
                     <td>{{ product.price | currency }}</td>
                     <td>{{ ((product.active) ? "Active" : "Inactive") }}</td>
                     <td class="text-center">
-                      <!-- <p-button 
+                      <p-button 
                         icon="pi pi-file-edit" 
                         (onClick)="editProduct(product.id)"
                         styleClass="h-7 !w-9 !mr-1 !mb-1"
                         size="small"
                       />
-                      <p-button 
+                      <!-- <p-button 
                           severity="danger" 
                           styleClass="h-7 !w-9 !mr-1 !mb-1"
                           icon="pi pi-trash"
