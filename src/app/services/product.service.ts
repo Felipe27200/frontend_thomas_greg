@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 
-import { catchError } from 'rxjs';
+import { catchError, pipe } from 'rxjs';
 
 import CreateProduct from 'app/interface/create-product';
 import { environment } from 'environments/environment';
@@ -28,6 +28,22 @@ export class ProductService {
     let url = this.prefixUrl + "/create";
 
     return this.http.post<any>(url, product, this.httpOptions)
+      .pipe(catchError(this.errorHandler.handleError));
+  }
+
+  getActive()
+  {
+    let url = this.prefixUrl + "/find-active";
+
+    return this.http.get<any>(url, this.httpOptions)
+      .pipe(catchError(this.errorHandler.handleError));
+  }
+
+  getAll()
+  {
+    let url = this.prefixUrl + "/";
+
+    return this.http.get<any>(url, this.httpOptions)
       .pipe(catchError(this.errorHandler.handleError));
   }
 }

@@ -50,6 +50,13 @@ export class NavBarComponent implements OnInit {
                     this.router.navigate(["/products/create"]);
                   }
               },
+              {
+                  label: 'List',
+                  icon: 'pi pi-list',
+                  command: () => {
+                    this.router.navigate(["/products"]);
+                  }
+              },
           ]
       },
     ];
