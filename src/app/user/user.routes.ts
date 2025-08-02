@@ -8,17 +8,16 @@ import { UserCreateComponent } from './user-create/user-create.component';
 import { UserUpdateComponent } from './user-update/user-update.component';
 
 export const routes: Routes = [
-  { path: "signup", component: UserCreateComponent },
   { 
-    path: "user-config",
+    path: "",
     component: UserCenterComponent,
     canActivate: [ authGuard ],
     children: [{
       path: "",
       canActivateChild: [authGuard],
       children: [
+        { path: 'change-password', component: ChangePasswordComponent },
         { path: '', component: UserUpdateComponent },
-        { path: 'change-password', component: ChangePasswordComponent }
       ]
     }]
   }

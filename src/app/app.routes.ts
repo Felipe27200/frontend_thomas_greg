@@ -9,6 +9,10 @@ export const routes: Routes = [
     path: 'products', 
     loadChildren: () => import('./product/produt.routes').then(m => m.PRODUCT_ROUTES)
   },
+  { 
+    path: 'user-config', 
+    loadChildren: () => import('./user/user.routes').then(m => m.routes)
+  },
   { path: 'login', component: LoginComponent },
   { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];
